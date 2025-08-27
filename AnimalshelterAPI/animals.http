@@ -1,0 +1,54 @@
+@host = http://localhost:5000
+
+
+### Lista todos
+GET {{host}}/api/animals
+
+
+### Obtém por ID
+GET {{host}}/api/animals/1
+
+
+### Faz "falar" (polimorfismo: Dog -> "Au au!", Cat -> "Miau!")
+GET {{host}}/api/animals/1/speak
+
+
+### Cria um Dog
+POST {{host}}/api/animals/dogs
+Content-Type: application/json
+
+
+{
+"name": "Bolt",
+"age": 4,
+"breed": "Labrador"
+}
+
+
+### Cria um Cat
+POST {{host}}/api/animals/cats
+Content-Type: application/json
+
+
+{
+"name": "Luna",
+"age": 1,
+"indoor": true
+}
+
+
+### Atualiza (enviando o tipo correto)
+PUT {{host}}/api/animals/1
+Content-Type: application/json
+
+
+{
+"$type": "dog", // dica visual: com REST Client isso é ignorado, mas útil na documentação
+"name": "Rex Atualizado",
+"age": 4,
+"breed": "SRD"
+}
+
+
+### Remove
+DELETE {{host}}/api/animals/1
